@@ -1,0 +1,26 @@
+{
+  "animales": [
+    {"palabra": "ARAÑA", "pista": "Arácnido de ocho patas que teje telarañas"},
+    {"palabra": "DELFÍN", "pista": "Mamífero marino muy sociable"},
+    {"palabra": "CÓNDOR", "pista": "Ave emblemática de los Andes"},
+    {"palabra": "TIGRE", "pista": "Felino rayado de gran tamaño"}
+  ],
+  "frutas": [
+    {"palabra": "PIÑA", "pista": "Fruta tropical con corona de hojas"},
+    {"palabra": "SANDÍA", "pista": "Fruta grande, verde por fuera y roja por dentro"},
+    {"palabra": "LIMÓN", "pista": "Cítrico ácido de color verde o amarillo"},
+    {"palabra": "MANGO", "pista": "Fruta dulce de pulpa anaranjada y hueso plano"}
+  ],
+  "paises": [
+    {"palabra": "ECUADOR", "pista": "País atravesado por la línea equinoccial"},
+    {"palabra": "ESPAÑA", "pista": "País europeo de la península ibérica"},
+    {"palabra": "PERÚ", "pista": "País sudamericano donde está Machu Picchu"},
+    {"palabra": "JAPÓN", "pista": "Archipiélago asiático conocido como país del sol naciente"}
+  ],
+  "tecnologia": [
+    {"palabra": "PYTHON", "pista": "Lenguaje de programación usado en este curso"},
+    {"palabra": "ALGORITMO", "pista": "Secuencia ordenada de pasos para resolver un problema"},
+    {"palabra": "COMPILADOR", "pista": "Programa que traduce código fuente a código máquina"},
+    {"palabra": "DEPURACIÓN", "pista": "Proceso de localizar y corregir errores en el código"}
+  ]
+}

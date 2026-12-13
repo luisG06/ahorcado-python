@@ -7,7 +7,9 @@ import presentacion
 
 def jugar_partida(banco, ya_jugadas, marcador):
     """Una partida completa, desde elegir categoría hasta ganar o perder."""
-    categoria = presentacion.elegir_categoria_consola(list(banco.keys()))
+    # las categorías no cambian durante el juego, por eso van en una tupla
+    categorias = tuple(banco.keys())
+    categoria = presentacion.elegir_categoria_consola(categorias)
     seleccion = logica.elegir_palabra(banco, categoria, ya_jugadas)
     palabra_original = seleccion["palabra"]
     palabra = logica.quitar_tildes(palabra_original)
@@ -63,14 +65,15 @@ def jugar_partida(banco, ya_jugadas, marcador):
             errores += 1
             print(f"La letra '{normalizada}' no está en la palabra.")
 
-    presentacion.mostrar_tablero(oculta, usadas, min(errores, logica.MAX_ERRORES))
-    marcador["jugadas"] += 1
-    if "_" not in oculta:
-        marcador["ganadas"] += 1
+    errores = min(errores, logica.MAX_ERRORES)
+    presentacion.mostrar_tablero(oculta, usadas, errores)
+    gano = "_" not in oculta
+    if gano:
         print(f"¡Ganaste! La palabra era: {palabra_original}")
     else:
         print(f"Perdiste. La palabra correcta era: {palabra_original}")
 
+    logica.registrar_partida(marcador, categoria, palabra_original, gano, errores)
     datos.guardar_puntajes(marcador)
 
 

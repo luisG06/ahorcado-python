@@ -14,12 +14,23 @@ def cargar_palabras(ruta=RUTA_PALABRAS):
         return json.load(archivo)
 
 
+def marcador_vacio():
+    """Marcador nuevo: totales, un diccionario por categoría y el historial."""
+    return {"jugadas": 0, "ganadas": 0, "por_categoria": {}, "historial": []}
+
+
 def cargar_puntajes(ruta=RUTA_PUNTAJES):
     """Devuelve el marcador. Si no hay archivo, empieza en cero."""
+    marcador = marcador_vacio()
     if not os.path.exists(ruta):
-        return {"jugadas": 0, "ganadas": 0}
+        return marcador
     with open(ruta, "r", encoding="utf-8") as archivo:
-        return json.load(archivo)
+        guardado = json.load(archivo)
+    # el puntajes.json de la versión anterior solo tenía jugadas y ganadas
+    marcador.update(guardado)
+    # json no tiene tuplas, por eso las vuelvo a armar al leer
+    marcador["historial"] = [tuple(partida) for partida in marcador["historial"]]
+    return marcador
 
 
 def guardar_puntajes(marcador, ruta=RUTA_PUNTAJES):

@@ -3,6 +3,7 @@
 import random
 
 MAX_ERRORES = 6
+MAX_HISTORIAL = 5
 ALFABETO_VALIDO = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
 EQUIVALENCIAS_TILDES = {
     "Á": "A",
@@ -59,3 +60,23 @@ def descubrir_letra(palabra, oculta, letra):
         else:
             nueva_oculta.append(oculta[indice])
     return nueva_oculta, acierto
+
+
+def registrar_partida(marcador, categoria, palabra, gano, errores):
+    """Suma la partida al total, a su categoría y al historial."""
+    marcador["jugadas"] += 1
+    if gano:
+        marcador["ganadas"] += 1
+
+    # cada categoría tiene su propio diccionario con jugadas y ganadas
+    if categoria not in marcador["por_categoria"]:
+        marcador["por_categoria"][categoria] = {"jugadas": 0, "ganadas": 0}
+    marcador["por_categoria"][categoria]["jugadas"] += 1
+    if gano:
+        marcador["por_categoria"][categoria]["ganadas"] += 1
+
+    # la partida va como tupla porque ya no cambia; solo guardo las 5 últimas
+    resultado = "ganada" if gano else "perdida"
+    marcador["historial"].append((palabra, categoria, resultado, errores))
+    if len(marcador["historial"]) > MAX_HISTORIAL:
+        marcador["historial"].pop(0)
